@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViaGo Analytics Dashboard</title>
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --panel:#ffffff;
+      --text:#202124;
+      --muted:#6b7280;
+      --line:#e6e8ec;
+      --lime:#c7ff2f;
+      --lime-dark:#8bbd00;
+      --navy:#171829;
+      --blue:#4285f4;
+      --purple:#7b61ff;
+      --orange:#f9ab00;
+      --green:#34a853;
+      --red:#ea4335;
+      --radius:18px;
+      --shadow:0 12px 30px rgba(32,33,36,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Arial,Helvetica,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .app{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:250px 1fr;
+    }
+    aside{
+      background:var(--navy);
+      color:white;
+      padding:24px 18px;
+      position:sticky;
+      top:0;
+      height:100vh;
+    }
+    .logo{
+      font-size:1.8rem;
+      font-weight:900;
+      margin:0 0 28px;
+      letter-spacing:-.04em;
+    }
+    .logo span{color:var(--lime)}
+    .project{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:16px;
+      padding:14px;
+      margin-bottom:22px;
+    }
+    .project small{color:#c8cad4}
+    .project strong{display:block;margin-top:4px}
+    .back-site{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.1);color:white;text-decoration:none;font-weight:800}.back-site:hover{background:var(--lime);color:var(--navy)}
+    nav a{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:12px;
+      color:#d9dbe4;
+      text-decoration:none;
+      margin:5px 0;
+      font-size:.93rem;
+    }
+    nav a.active, nav a:hover{
+      background:var(--lime);
+      color:var(--navy);
+      font-weight:800;
+    }
+    main{padding:26px}
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      margin-bottom:24px;
+    }
+    h1{
+      margin:0;
+      font-size:2rem;
+      letter-spacing:-.03em;
+    }
+    .subtitle{color:var(--muted);margin-top:5px}
+    .range{
+      background:var(--panel);
+      border:1px solid var(--line);
+      padding:10px 14px;
+      border-radius:12px;
+      font-size:.9rem;
+      box-shadow:var(--shadow);
+    }
+    .notice{
+      background:#fff8df;
+      border:1px solid #f5da83;
+      padding:13px 16px;
+      border-radius:14px;
+      margin-bottom:22px;
+      font-size:.9rem;
+    }
+    .notice b{color:#7d5c00}
+    .kpis{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:20px;
+    }
+    .kpi-label{color:var(--muted);font-size:.86rem}
+    .kpi-value{
+      font-size:2rem;
+      font-weight:900;
+      margin:8px 0 4px;
+      letter-spacing:-.04em;
+    }
+    .delta{font-size:.83rem;font-weight:700}
+    .up{color:var(--green)}
+    .down{color:var(--red)}
+    .grid-2{
+      display:grid;
+      grid-template-columns:1.35fr .65fr;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .card h2{
+      margin:0 0 4px;
+      font-size:1.05rem;
+    }
+    .card .desc{
+      color:var(--muted);
+      font-size:.84rem;
+      margin-bottom:18px;
+    }
+    .chart{
+      height:250px;
+      display:flex;
+      align-items:flex-end;
+      gap:14px;
+      padding:20px 10px 10px;
+      border-bottom:1px solid var(--line);
+      position:relative;
+    }
+    .bar{
+      flex:1;
+      min-width:22px;
+      border-radius:8px 8px 0 0;
+      background:linear-gradient(180deg,var(--lime),var(--lime-dark));
+      position:relative;
+    }
+    .bar span{
+      position:absolute;
+      bottom:-26px;
+      left:50%;
+      transform:translateX(-50%);
+      font-size:.72rem;
+      color:var(--muted);
+    }
+    .legend{
+      display:flex;
+      gap:18px;
+      margin-top:34px;
+      font-size:.8rem;
+      color:var(--muted);
+    }
+    .dot{
+      display:inline-block;
+      width:9px;height:9px;border-radius:50%;
+      margin-right:6px;
+    }
+    .donut-wrap{
+      display:grid;
+      place-items:center;
+      padding-top:8px;
+    }
+    .donut{
+      width:170px;height:170px;border-radius:50%;
+      background:conic-gradient(var(--lime) 0 58%, var(--blue) 58% 83%, var(--purple) 83% 100%);
+      position:relative;
+    }
+    .donut::after{
+      content:"";
+      position:absolute;inset:28px;
+      background:white;
+      border-radius:50%;
+    }
+    .donut-center{
+      position:absolute;
+      z-index:2;
+      text-align:center;
+      font-weight:900;
+      font-size:1.5rem;
+    }
+    .list{display:grid;gap:12px}
+    .item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:12px 0;
+      border-bottom:1px solid var(--line);
+      font-size:.9rem;
+    }
+    .item:last-child{border-bottom:0}
+    .item strong{color:var(--navy)}
+    .funnel{
+      display:grid;
+      gap:10px;
+      margin-top:16px;
+    }
+    .stage{
+      background:var(--lime);
+      color:var(--navy);
+      padding:13px 16px;
+      border-radius:12px;
+      font-weight:800;
+      display:flex;
+      justify-content:space-between;
+    }
+    .stage:nth-child(2){margin-inline:5%;background:#dfff78}
+    .stage:nth-child(3){margin-inline:10%;background:#e9ffa5}
+    .stage:nth-child(4){margin-inline:15%;background:#f0ffc6}
+    .stage:nth-child(5){margin-inline:20%;background:#f6ffdd}
+    .insight{
+      border-left:4px solid var(--lime-dark);
+      padding:12px 14px;
+      background:#f8ffe9;
+      border-radius:10px;
+      margin-bottom:12px;
+      font-size:.9rem;
+    }
+    .events-table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:.9rem;
+    }
+    .events-table th,.events-table td{
+      text-align:left;
+      padding:12px 10px;
+      border-bottom:1px solid var(--line);
+    }
+    .events-table th{color:var(--muted);font-size:.78rem;text-transform:uppercase}
+    .pill{
+      display:inline-block;
+      padding:5px 9px;
+      border-radius:999px;
+      background:#eef1f5;
+      font-size:.76rem;
+      font-weight:800;
+    }
+    footer{
+      color:var(--muted);
+      font-size:.78rem;
+      text-align:center;
+      padding:10px 0 24px;
+    }
+    @media(max-width:1050px){
+      .app{grid-template-columns:1fr}
+      aside{position:relative;height:auto}
+      nav{display:flex;flex-wrap:wrap}
+      .kpis,.grid-3{grid-template-columns:repeat(2,1fr)}
+      .grid-2{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      main{padding:16px}
+      .topbar{align-items:flex-start;flex-direction:column}
+      .kpis,.grid-3{grid-template-columns:1fr}
+      .chart{gap:7px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="logo">Via<span>Go</span> Analytics</div>
+      <div class="project">
+        <small>Propiedad</small>
+        <strong>ViaGo Web + App</strong>
+      </div>
+      <nav>
+        <a class="active" href="#resumen">▦ Resumen</a>
+        <a href="#usuarios">◉ Usuarios</a>
+        <a href="#eventos">⚡ Eventos</a>
+        <a href="#conversiones">⌁ Conversiones</a>
+        <a href="#insights">✦ Insights</a>
+      </nav>
+      <a class="back-site" href="index.html">← Volver a ViaGo</a>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <h1>Resumen de ViaGo</h1>
+          <div class="subtitle">Panel demostrativo de métricas y comportamiento de usuarios</div>
+        </div>
+        <div class="range">Últimos 28 días</div>
+      </div>
+
+      <div class="notice">
+        <b>Datos simulados:</b> este panel está diseñado para mostrar cómo se mediría el desempeño de ViaGo una vez publicado e integrado con Google Analytics 4.
+      </div>
+
+      <section id="resumen">
+        <div class="kpis">
+          <article class="card">
+            <div class="kpi-label">Usuarios activos</div>
+            <div class="kpi-value">1.248</div>
+            <div class="delta up">▲ 18,4 %</div>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Rutas buscadas</div>
+            <div class="kpi-value">5.634</div>
+            <div class="delta up">▲ 24,1 %</div>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Ubicaciones compartidas</div>
+            <div class="kpi-value">912</div>
+            <div class="delta up">▲ 12,7 %</div>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Tiempo promedio</div>
+            <div class="kpi-value">7:42</div>
+            <div class="delta down">▼ 2,1 %</div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h2>Actividad de usuarios</h2>
+            <div class="desc">Usuarios activos por día</div>
+            <div class="chart">
+              <div class="bar" style="height:42%"><span>Lun</span></div>
+              <div class="bar" style="height:55%"><span>Mar</span></div>
+              <div class="bar" style="height:61%"><span>Mié</span></div>
+              <div class="bar" style="height:73%"><span>Jue</span></div>
+              <div class="bar" style="height:84%"><span>Vie</span></div>
+              <div class="bar" style="height:67%"><span>Sáb</span></div>
+              <div class="bar" style="height:49%"><span>Dom</span></div>
+            </div>
+            <div class="legend"><span><i class="dot" style="background:var(--lime-dark)"></i>Usuarios activos</span></div>
+          </article>
+
+          <article class="card" id="usuarios">
+            <h2>Usuarios por dispositivo</h2>
+            <div class="desc">Distribución estimada</div>
+            <div class="donut-wrap">
+              <div class="donut"></div>
+              <div class="donut-center">1.248</div>
+            </div>
+            <div class="list">
+              <div class="item"><span><i class="dot" style="background:var(--lime)"></i>Android</span><strong>58 %</strong></div>
+              <div class="item"><span><i class="dot" style="background:var(--blue)"></i>iPhone</span><strong>25 %</strong></div>
+              <div class="item"><span><i class="dot" style="background:var(--purple)"></i>Web</span><strong>17 %</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid-3">
+        <article class="card">
+          <h2>Ciudades principales</h2>
+          <div class="desc">Usuarios por ubicación</div>
+          <div class="list">
+            <div class="item"><span>Guayaquil</span><strong>68 %</strong></div>
+            <div class="item"><span>Durán</span><strong>14 %</strong></div>
+            <div class="item"><span>Samborondón</span><strong>9 %</strong></div>
+            <div class="item"><span>Otras</span><strong>9 %</strong></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Ruta más consultada</h2>
+          <div class="desc">Consulta destacada del periodo</div>
+          <div style="font-size:1.5rem;font-weight:900;margin:30px 0 8px">ITB → Mall del Sol</div>
+          <div style="color:var(--muted)">842 búsquedas</div>
+          <div style="margin-top:28px"><span class="pill">Bus + caminata</span></div>
+        </article>
+
+        <article class="card">
+          <h2>Horas de mayor uso</h2>
+          <div class="desc">Momentos con más actividad</div>
+          <div class="list">
+            <div class="item"><span>06:00–08:00</span><strong>31 %</strong></div>
+            <div class="item"><span>12:00–14:00</span><strong>22 %</strong></div>
+            <div class="item"><span>17:00–20:00</span><strong>36 %</strong></div>
+            <div class="item"><span>Otros horarios</span><strong>11 %</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid-2" id="eventos">
+        <article class="card">
+          <h2>Eventos principales</h2>
+          <div class="desc">Acciones que ViaGo debería medir</div>
+          <table class="events-table">
+            <thead>
+              <tr><th>Evento</th><th>Descripción</th><th>Volumen</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="pill">search_route</span></td><td>Búsqueda de una ruta</td><td>5.634</td></tr>
+              <tr><td><span class="pill">select_route</span></td><td>Selección de una alternativa</td><td>3.918</td></tr>
+              <tr><td><span class="pill">share_location</span></td><td>Ubicación compartida</td><td>912</td></tr>
+              <tr><td><span class="pill">traffic_report</span></td><td>Reporte de tráfico</td><td>356</td></tr>
+              <tr><td><span class="pill">security_alert</span></td><td>Alerta o incidente reportado</td><td>124</td></tr>
+              <tr><td><span class="pill">save_route</span></td><td>Ruta guardada como favorita</td><td>687</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card" id="conversiones">
+          <h2>Embudo de conversión</h2>
+          <div class="desc">Recorrido ideal del usuario</div>
+          <div class="funnel">
+            <div class="stage"><span>Visita la página</span><strong>2.100</strong></div>
+            <div class="stage"><span>Se registra</span><strong>1.248</strong></div>
+            <div class="stage"><span>Busca una ruta</span><strong>1.032</strong></div>
+            <div class="stage"><span>Selecciona una ruta</span><strong>814</strong></div>
+            <div class="stage"><span>Comparte ubicación</span><strong>436</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid-2" id="insights">
+        <article class="card">
+          <h2>Insights principales</h2>
+          <div class="desc">Interpretación de los datos simulados</div>
+          <div class="insight">El 67 % del uso se concentra en horarios de entrada y salida de trabajo o estudio.</div>
+          <div class="insight">La función “Compartir ubicación” aumenta durante la noche, lo que sugiere un valor importante en seguridad.</div>
+          <div class="insight">Las rutas hacia universidades y zonas comerciales presentan el mayor volumen de búsquedas.</div>
+          <div class="insight">Android concentra la mayoría de usuarios, por lo que debería ser la primera plataforma priorizada.</div>
+        </article>
+
+        <article class="card">
+          <h2>KPIs recomendados</h2>
+          <div class="desc">Indicadores para evaluar el proyecto</div>
+          <div class="list">
+            <div class="item"><span>Usuarios activos mensuales</span><strong>MAU</strong></div>
+            <div class="item"><span>Rutas buscadas por usuario</span><strong>4,5</strong></div>
+            <div class="item"><span>Tasa de selección de ruta</span><strong>69,5 %</strong></div>
+            <div class="item"><span>Tasa de ubicación compartida</span><strong>16,2 %</strong></div>
+            <div class="item"><span>Retención estimada</span><strong>41 %</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        Dashboard demostrativo de ViaGo · Datos ficticios para fines académicos · Editable en HTML
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
