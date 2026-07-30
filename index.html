@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ViaGo: una propuesta de movilidad urbana inteligente, segura y eficiente." />
+  <title>ViaGo — Elige mejor, llega mejor</title>
+  <style>
+    :root{
+      --lime:#C7FF2F;
+      --lime-soft:#F3FFD0;
+      --cream:#FBFCEB;
+      --navy:#161729;
+      --ink:#20212B;
+      --muted:#676A73;
+      --white:#FFFFFF;
+      --line:#E8EACD;
+      --radius:24px;
+      --shadow:0 18px 50px rgba(22,23,41,.14);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:var(--cream);
+      color:var(--ink);
+      line-height:1.55;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1160px, calc(100% - 40px));margin:auto}
+    .eyebrow{
+      display:inline-flex;
+      gap:.5rem;
+      align-items:center;
+      font-size:.78rem;
+      font-weight:800;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+    .eyebrow::before{
+      content:"";
+      width:30px;
+      height:3px;
+      background:var(--lime);
+      border-radius:4px;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:30;
+      background:rgba(251,252,235,.88);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(32,33,43,.08);
+    }
+    .nav-inner{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .brand{
+      font-size:1.65rem;
+      font-weight:950;
+      letter-spacing:-.05em;
+    }
+    .brand span{color:#70A800}
+    .nav-links{display:flex;gap:24px;font-size:.93rem;font-weight:700}
+    .nav-links a:hover{opacity:.65}
+    .nav-cta{
+      background:var(--navy);
+      color:var(--white);
+      padding:12px 18px;
+      border-radius:999px;
+      font-weight:800;
+    }
+
+    .hero{
+      min-height:calc(100vh - 72px);
+      display:grid;
+      align-items:center;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(199,255,47,.65), transparent 34%),
+        linear-gradient(120deg, var(--cream) 0%, #F7FFD8 100%);
+      position:relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      right:-100px;
+      bottom:-180px;
+      width:520px;
+      height:520px;
+      border:2px solid rgba(22,23,41,.08);
+      border-radius:50%;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:64px;
+      align-items:center;
+      padding:80px 0;
+    }
+    h1{
+      margin:12px 0 10px;
+      font-size:clamp(4.2rem, 9vw, 8.4rem);
+      line-height:.86;
+      letter-spacing:-.075em;
+      color:var(--navy);
+    }
+    .hero h2{
+      font-size:clamp(1.45rem, 2.6vw, 2.45rem);
+      margin:0 0 18px;
+      color:var(--navy);
+    }
+    .hero p{
+      max-width:620px;
+      font-size:1.12rem;
+      color:var(--muted);
+      margin:0 0 30px;
+    }
+    .actions{display:flex;flex-wrap:wrap;gap:14px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:52px;
+      padding:0 22px;
+      border-radius:999px;
+      font-weight:850;
+      border:1px solid transparent;
+      transition:.2s ease;
+    }
+    .btn-primary{background:var(--lime);color:var(--navy)}
+    .btn-secondary{border-color:var(--navy);color:var(--navy)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(22,23,41,.12)}
+
+    .phone-stage{
+      position:relative;
+      min-height:520px;
+      display:grid;
+      place-items:center;
+    }
+    .phone{
+      width:245px;
+      height:500px;
+      padding:12px;
+      border-radius:42px;
+      background:#0C0D16;
+      box-shadow:0 40px 80px rgba(22,23,41,.35);
+      transform:rotate(5deg);
+      position:relative;
+      z-index:2;
+    }
+    .phone::before{
+      content:"";
+      position:absolute;
+      top:20px;left:50%;transform:translateX(-50%);
+      width:82px;height:22px;border-radius:20px;background:#0C0D16;z-index:5;
+    }
+    .screen{
+      height:100%;
+      border-radius:32px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#EFFFFF,#F7FFD9);
+      position:relative;
+      padding:42px 18px 18px;
+    }
+    .screen-logo{
+      font-size:1.2rem;
+      font-weight:950;
+      letter-spacing:-.04em;
+    }
+    .screen-card{
+      margin-top:22px;
+      background:white;
+      padding:16px;
+      border-radius:18px;
+      box-shadow:0 10px 24px rgba(22,23,41,.12);
+    }
+    .route-line{
+      height:150px;
+      margin:16px 0;
+      border-radius:18px;
+      background:
+        linear-gradient(145deg, transparent 45%, #1E8CF3 46%, #1E8CF3 51%, transparent 52%),
+        radial-gradient(circle at 30% 25%, #C7FF2F 0 5px, transparent 6px),
+        radial-gradient(circle at 75% 77%, #161729 0 6px, transparent 7px),
+        repeating-linear-gradient(45deg,#EEF0E6 0 10px,#F7F8F1 10px 20px);
+    }
+    .mini-row{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;font-weight:800}
+    .floating-card{
+      position:absolute;
+      width:190px;
+      padding:16px;
+      border-radius:20px;
+      background:white;
+      box-shadow:var(--shadow);
+      z-index:3;
+      font-size:.84rem;
+    }
+    .floating-card strong{display:block;color:var(--navy);margin-bottom:4px}
+    .fc-one{left:0;top:105px;transform:rotate(-5deg)}
+    .fc-two{right:0;bottom:95px;transform:rotate(4deg)}
+    .dot{
+      display:inline-block;width:10px;height:10px;border-radius:50%;
+      background:var(--lime);margin-right:7px;
+    }
+
+    section{padding:96px 0}
+    .section-title{
+      font-size:clamp(2.2rem,5vw,4.2rem);
+      line-height:1;
+      letter-spacing:-.055em;
+      margin:12px 0 18px;
+      color:var(--navy);
+    }
+    .section-lead{max-width:750px;color:var(--muted);font-size:1.06rem}
+
+    .problem-grid{
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:52px;
+      align-items:start;
+    }
+    .problem-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .problem{
+      min-height:155px;
+      padding:22px;
+      background:white;
+      border:1px solid var(--line);
+      border-radius:20px;
+    }
+    .problem b{display:block;font-size:1.05rem;margin:10px 0 6px}
+    .icon{
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
+      background:var(--lime-soft);
+      font-size:1.25rem;
+    }
+
+    .features{background:var(--navy);color:white}
+    .features .section-title,.features .section-lead{color:white}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
+    .feature{
+      padding:26px;
+      border-radius:22px;
+      background:#202137;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .feature .icon{background:var(--lime);color:var(--navy)}
+    .feature h3{margin:18px 0 8px;font-size:1.15rem}
+    .feature p{margin:0;color:#C9CBD8;font-size:.94rem}
+
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:46px}
+    .step{position:relative;padding-top:70px}
+    .step-number{
+      position:absolute;top:0;left:0;
+      font-size:3.5rem;font-weight:950;line-height:1;color:var(--lime);
+      -webkit-text-stroke:1px var(--navy);
+    }
+    .step h3{margin:0 0 8px;color:var(--navy)}
+    .step p{color:var(--muted);margin:0}
+
+    .showcase{
+      background:linear-gradient(135deg,#E9FF9A,#FAFCEB);
+      overflow:hidden;
+    }
+    .showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .device-stack{position:relative;height:520px}
+    .device-stack .phone{position:absolute;transform:none;width:220px;height:450px}
+    .device-stack .p1{left:5%;top:45px;transform:rotate(-8deg)}
+    .device-stack .p2{left:36%;top:5px;z-index:4}
+    .device-stack .p3{right:0;top:60px;transform:rotate(8deg)}
+    .badge-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    .badge{padding:9px 13px;border-radius:999px;background:white;font-weight:800;font-size:.84rem}
+
+    .difference-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+    .compare{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:24px;
+      overflow:hidden;
+    }
+    .compare h3{padding:22px;margin:0;background:var(--navy);color:white}
+    .compare.viago h3{background:var(--lime);color:var(--navy)}
+    .compare ul{list-style:none;margin:0;padding:10px 22px 22px}
+    .compare li{padding:14px 0;border-bottom:1px solid var(--line)}
+    .compare li:last-child{border-bottom:0}
+
+    .mission{
+      background:var(--navy);
+      color:white;
+      position:relative;
+      overflow:hidden;
+    }
+    .mission::before{
+      content:"";
+      position:absolute;inset:auto -100px -220px auto;
+      width:520px;height:520px;border-radius:50%;background:var(--lime);
+      opacity:.13;
+    }
+    .mission .section-title{color:white}
+    .mission p{max-width:820px;font-size:1.2rem;color:#D5D7E3}
+
+    .cta-band{
+      padding:70px 0;
+      background:var(--lime);
+    }
+    .cta-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:30px;
+    }
+    .cta-inner h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1;margin:0;color:var(--navy)}
+    .cta-inner p{max-width:620px;margin:10px 0 0}
+
+    footer{background:#10111D;color:white;padding:54px 0 26px}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:40px}
+    footer p, footer a{color:#BFC2D0}
+    .footer-title{font-weight:900;margin-bottom:12px}
+    .fineprint{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:.82rem;color:#9396A6}
+
+    @media(max-width:900px){
+      .nav-links{display:none}
+      .hero-grid,.problem-grid,.showcase-grid,.footer-grid{grid-template-columns:1fr}
+      .hero{min-height:auto}
+      .phone-stage{min-height:500px}
+      .feature-grid,.steps{grid-template-columns:repeat(2,1fr)}
+      .device-stack{height:500px}
+    }
+    @media(max-width:620px){
+      .container{width:min(100% - 26px,1160px)}
+      section{padding:72px 0}
+      .hero-grid{padding:56px 0;gap:30px}
+      h1{font-size:4.3rem}
+      .phone-stage{transform:scale(.86);margin:-25px -20px}
+      .problem-list,.feature-grid,.steps,.difference-grid{grid-template-columns:1fr}
+      .device-stack{transform:scale(.78);transform-origin:left center;width:125%}
+      .cta-inner{align-items:flex-start;flex-direction:column}
+      .nav-cta{display:none}
+    }
+
+    /* Mejoras funcionales */
+    button, input, select { font: inherit; }
+    button { cursor:pointer; }
+    .app-demo{background:#fff;padding:96px 0}
+    .demo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;align-items:start}
+    .planner{background:var(--navy);color:#fff;padding:28px;border-radius:28px;box-shadow:var(--shadow)}
+    .planner h3{margin:0 0 8px;font-size:1.6rem}
+    .planner p{color:#c8cada;margin:0 0 22px}
+    .field{display:grid;gap:7px;margin-bottom:14px}
+    .field label{font-size:.82rem;font-weight:800;color:#dfe1eb}
+    .field input,.field select{width:100%;padding:14px 15px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:#202137;color:#fff;outline:none}
+    .field input:focus,.field select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(199,255,47,.15)}
+    .planner-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .planner .btn{border:0}
+    .route-results{display:none;margin-top:22px;gap:12px}
+    .route-results.show{display:grid}
+    .route-option{background:#202137;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+    .route-option strong{display:block}
+    .route-option small{color:#bfc2d0}
+    .route-option.best{border-color:var(--lime)}
+    .demo-side{display:grid;gap:18px}
+    .live-card{background:linear-gradient(135deg,#efffd0,#fff);border:1px solid var(--line);border-radius:24px;padding:24px}
+    .live-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .metric{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+    .metric b{display:block;font-size:1.7rem;color:var(--navy)}
+    .status-pill{display:inline-flex;align-items:center;gap:8px;background:#e9ffd0;padding:8px 12px;border-radius:999px;font-weight:850;font-size:.84rem}
+    .pulse{width:9px;height:9px;border-radius:50%;background:#64b800;box-shadow:0 0 0 0 rgba(100,184,0,.5);animation:pulse 1.8s infinite}
+    @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(100,184,0,0)}100%{box-shadow:0 0 0 0 rgba(100,184,0,0)}}
+    .toast{position:fixed;right:22px;bottom:22px;background:#111322;color:#fff;padding:14px 18px;border-radius:14px;box-shadow:var(--shadow);opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;z-index:80}
+    .toast.show{opacity:1;transform:none}
+    .modal{position:fixed;inset:0;background:rgba(10,11,20,.72);display:none;place-items:center;padding:20px;z-index:70}
+    .modal.show{display:grid}
+    .modal-card{width:min(520px,100%);background:#fff;border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .modal-head button{border:0;background:#eef0e6;width:38px;height:38px;border-radius:50%;font-size:1.2rem}
+    .contact-form{display:grid;gap:12px;margin-top:18px}
+    .contact-form input,.contact-form textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .contact-form textarea{min-height:120px;resize:vertical}
+    .mobile-menu{display:none;background:none;border:0;font-size:1.55rem;color:var(--navy)}
+    @media(max-width:900px){.demo-grid{grid-template-columns:1fr}.mobile-menu{display:block}.nav-links.open{display:flex;position:absolute;left:20px;right:20px;top:76px;background:#fff;flex-direction:column;padding:18px;border-radius:18px;box-shadow:var(--shadow)}}
+    @media(max-width:620px){.live-grid{grid-template-columns:1fr}.planner-actions .btn{width:100%}}
+
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio">Via<span>Go</span></a>
+      <button class="mobile-menu" id="menuBtn" aria-label="Abrir menú">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#problema">Problema</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#diferencias">Diferencias</a>
+      </div>
+      <button class="nav-cta" id="openContact" style="border:0">Conoce ViaGo</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Tu app de guía en la ciudad</span>
+        <h1>ViaGo</h1>
+        <h2>Elige mejor, llega mejor.</h2>
+        <p>Tu compañero inteligente para moverte por la ciudad de forma rápida, segura y eficiente.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#funciones">Conoce ViaGo</a>
+          <a class="btn btn-secondary" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+      </div>
+
+      <div class="phone-stage" aria-label="Vista conceptual de la aplicación ViaGo">
+        <div class="floating-card fc-one">
+          <strong><span class="dot"></span>Ruta optimizada</strong>
+          18 minutos · tráfico moderado
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="screen-logo">ViaGo</div>
+            <div class="screen-card">
+              <small>¿A dónde vas?</small>
+              <strong style="display:block;margin-top:4px">Centro de Guayaquil</strong>
+              <div class="route-line"></div>
+              <div class="mini-row"><span>18 min</span><span>5,2 km</span><span>Bus + caminata</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card fc-two">
+          <strong><span class="dot"></span>Viaje compartido</strong>
+          Tu contacto de confianza puede seguir tu recorrido.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="problema">
+    <div class="container problem-grid">
+      <div>
+        <span class="eyebrow">La necesidad</span>
+        <h2 class="section-title">¿Qué problema resolvemos?</h2>
+        <p class="section-lead">ViaGo reúne en una sola experiencia la información que una persona necesita para tomar mejores decisiones durante sus recorridos urbanos.</p>
+      </div>
+      <div class="problem-list">
+        <article class="problem"><div class="icon">🚌</div><b>Rutas poco claras</b><span>Muchas personas no saben qué bus tomar ni dónde realizar una conexión.</span></article>
+        <article class="problem"><div class="icon">⏳</div><b>Tiempo perdido</b><span>El tráfico y la falta de información provocan recorridos más largos.</span></article>
+        <article class="problem"><div class="icon">📍</div><b>Pocas alternativas</b><span>No siempre se conoce la ruta más corta o conveniente para llegar.</span></article>
+        <article class="problem"><div class="icon">🛡️</div><b>Falta de acompañamiento</b><span>Durante el trayecto puede ser difícil compartir la ubicación con alguien de confianza.</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="funciones">
+    <div class="container">
+      <span class="eyebrow">Facilidades en ViaGo</span>
+      <h2 class="section-title">Todo lo necesario para un mejor recorrido.</h2>
+      <p class="section-lead">Funciones pensadas para mejorar la seguridad, la planificación y la experiencia de movilidad dentro de la ciudad.</p>
+      <div class="feature-grid">
+        <article class="feature"><div class="icon">🛡️</div><h3>Seguridad y confianza</h3><p>Comparte tu ubicación en tiempo real con familiares o personas de confianza.</p></article>
+        <article class="feature"><div class="icon">📍</div><h3>Rutas inteligentes</h3><p>Encuentra el camino más conveniente según distancia, tiempo y condiciones del trayecto.</p></article>
+        <article class="feature"><div class="icon">🚦</div><h3>Tráfico actualizado</h3><p>Consulta zonas congestionadas y recibe alternativas para evitar retrasos.</p></article>
+        <article class="feature"><div class="icon">🚌</div><h3>Transporte urbano</h3><p>Accede a rutas, paradas, conexiones y diferentes opciones de movilidad.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="container">
+      <span class="eyebrow">Proceso simple</span>
+      <h2 class="section-title">¿Cómo funciona?</h2>
+      <div class="steps">
+        <article class="step"><div class="step-number">01</div><h3>Ingresa tu destino</h3><p>Escribe el lugar al que deseas llegar.</p></article>
+        <article class="step"><div class="step-number">02</div><h3>Analiza alternativas</h3><p>ViaGo consulta las rutas disponibles.</p></article>
+        <article class="step"><div class="step-number">03</div><h3>Compara opciones</h3><p>Revisa tiempo, distancia y tipo de transporte.</p></article>
+        <article class="step"><div class="step-number">04</div><h3>Elige y avanza</h3><p>Selecciona la opción que mejor se adapte a ti.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase">
+    <div class="container showcase-grid">
+      <div class="device-stack" aria-label="Tres pantallas de muestra de ViaGo">
+        <div class="phone p1"><div class="screen"><div class="screen-logo">Inicio</div><div class="screen-card"><small>Destino frecuente</small><strong style="display:block;margin:7px 0">Universidad</strong><div class="route-line"></div></div></div></div>
+        <div class="phone p2"><div class="screen"><div class="screen-logo">ViaGo</div><div class="screen-card"><small>Ruta encontrada</small><strong style="display:block;margin:7px 0">18 minutos</strong><div class="route-line"></div><div class="mini-row"><span>Ruta A</span><span>Menos tráfico</span></div></div></div></div>
+        <div class="phone p3"><div class="screen"><div class="screen-logo">Seguridad</div><div class="screen-card"><small>Compartiendo con</small><strong style="display:block;margin:7px 0">Contacto de confianza</strong><div class="route-line"></div><div class="mini-row"><span>Activo</span><span>En tiempo real</span></div></div></div></div>
+      </div>
+      <div>
+        <span class="eyebrow">Una experiencia integrada</span>
+        <h2 class="section-title">Tu recorrido, bajo control.</h2>
+        <p class="section-lead">Planea, compara y comparte tu viaje desde una interfaz sencilla, pensada para personas con distintos niveles de experiencia tecnológica.</p>
+        <div class="badge-list">
+          <span class="badge">Rutas locales</span>
+          <span class="badge">Información clara</span>
+          <span class="badge">Diseño intuitivo</span>
+          <span class="badge">Bajo consumo de datos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app-demo" id="demo">
+    <div class="container demo-grid">
+      <div class="planner">
+        <span class="eyebrow">Prueba el prototipo</span>
+        <h3>Planifica una ruta</h3>
+        <p>Simula cómo ViaGo compara opciones de transporte en Guayaquil.</p>
+        <div class="field"><label for="origen">Origen</label><input id="origen" value="Terminal Terrestre" /></div>
+        <div class="field"><label for="destino">Destino</label><input id="destino" value="Universidad de Guayaquil" /></div>
+        <div class="field"><label for="prioridad">Prioridad</label><select id="prioridad"><option value="rapida">Ruta más rápida</option><option value="segura">Ruta más segura</option><option value="economica">Ruta más económica</option></select></div>
+        <div class="planner-actions">
+          <button class="btn btn-primary" id="buscarRuta">Buscar ruta</button>
+          <button class="btn btn-secondary" id="usarUbicacion" style="color:#fff;border-color:#fff;background:transparent">Usar mi ubicación</button>
+        </div>
+        <div class="route-results" id="routeResults"></div>
+      </div>
+      <div class="demo-side">
+        <div class="live-card">
+          <span class="status-pill"><span class="pulse"></span> Información simulada en tiempo real</span>
+          <h2 class="section-title" style="font-size:2.6rem;margin-top:18px">Tu recorrido, de un vistazo.</h2>
+          <p class="section-lead">ViaGo organiza la información clave para que tomes decisiones rápidas sin saturarte de datos.</p>
+          <div class="live-grid">
+            <div class="metric"><span>Tiempo estimado</span><b id="mTiempo">18 min</b><small>según tráfico actual</small></div>
+            <div class="metric"><span>Distancia</span><b id="mDistancia">5,2 km</b><small>incluye caminata</small></div>
+            <div class="metric"><span>Transbordos</span><b id="mTransbordos">1</b><small>bus + caminata</small></div>
+            <div class="metric"><span>Nivel de tráfico</span><b id="mTrafico">Moderado</b><small>actualización simulada</small></div>
+          </div>
+        </div>
+        <div class="problem" style="min-height:auto">
+          <div class="icon">🔒</div><b>Modo acompañamiento</b>
+          <span>Comparte un enlace temporal para que un contacto de confianza pueda seguir tu recorrido.</span>
+          <div style="margin-top:16px"><button class="btn btn-primary" id="shareTrip">Compartir recorrido</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diferencias">
+    <div class="container">
+      <span class="eyebrow">Nuestra propuesta</span>
+      <h2 class="section-title">¿Qué hace diferente a ViaGo?</h2>
+      <p class="section-lead">ViaGo no busca mostrar únicamente un mapa: busca acompañar la toma de decisiones durante todo el viaje.</p>
+      <div class="difference-grid">
+        <article class="compare viago">
+          <h3>ViaGo</h3>
+          <ul>
+            <li>✓ Pensado para la movilidad urbana local</li>
+            <li>✓ Rutas, tráfico y transporte en una sola experiencia</li>
+            <li>✓ Funciones de seguridad y ubicación compartida</li>
+            <li>✓ Interfaz sencilla y accesible</li>
+            <li>✓ Enfoque en consumo eficiente de datos</li>
+          </ul>
+        </article>
+        <article class="compare">
+          <h3>Aplicaciones tradicionales</h3>
+          <ul>
+            <li>Información principalmente global</li>
+            <li>Integración parcial de rutas locales</li>
+            <li>Herramientas de seguridad variables</li>
+            <li>Mayor complejidad para algunos usuarios</li>
+            <li>Consumo de datos no siempre optimizado</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission">
+    <div class="container">
+      <span class="eyebrow">Nuestro objetivo</span>
+      <h2 class="section-title">Transformar la manera de moverse por la ciudad.</h2>
+      <p>Nuestra misión es desarrollar una plataforma que combine tecnología, seguridad y eficiencia para que cada persona pueda tomar decisiones más informadas y vivir una mejor experiencia de movilidad.</p>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contacto">
+    <div class="container cta-inner">
+      <div>
+        <h2>Elige mejor,<br>llega mejor.</h2>
+        <p>ViaGo te ayuda a planificar tus recorridos, evitar retrasos y mantenerte conectado con quienes más te importan.</p>
+      </div>
+      <button class="btn nav-cta" id="openContact2" style="border:0">Contactar al equipo</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">Via<span>Go</span></div>
+          <p>Una propuesta de movilidad urbana inteligente, segura y eficiente.</p>
+        </div>
+        <div>
+          <div class="footer-title">Contacto</div>
+          <a href="mailto:viago.itb@gmail.com">viago.itb@gmail.com</a>
+          <p>Guayaquil, Ecuador</p>
+        </div>
+        <div>
+          <div class="footer-title">Proyecto</div>
+          <p>Instituto Tecnológico Bolivariano</p>
+          <p>Comunicación Digital · 2026</p>
+        </div>
+      </div>
+      <div class="fineprint">© 2026 ViaGo. Prototipo académico. El correo y los datos del equipo pueden editarse antes de la publicación final.</div>
+    </div>
+  </footer>
+
+  <div class="modal" id="contactModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><div><span class="eyebrow">Contacto</span><h2 style="margin:8px 0 0">Hablemos de ViaGo</h2></div><button id="closeContact" aria-label="Cerrar">×</button></div>
+      <form class="contact-form" id="contactForm">
+        <input id="nombre" required placeholder="Tu nombre" />
+        <input id="correo" type="email" required placeholder="Tu correo" />
+        <textarea id="mensaje" required placeholder="Cuéntanos cómo te gustaría participar o colaborar"></textarea>
+        <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const $ = s => document.querySelector(s);
+    const toast = (msg) => { const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); };
+    $('#menuBtn').addEventListener('click',()=>$('#navLinks').classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('open')));
+    const modal=$('#contactModal');
+    const openModal=()=>{modal.classList.add('show');modal.setAttribute('aria-hidden','false')};
+    const closeModal=()=>{modal.classList.remove('show');modal.setAttribute('aria-hidden','true')};
+    $('#openContact').addEventListener('click',openModal); $('#openContact2').addEventListener('click',openModal); $('#closeContact').addEventListener('click',closeModal);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+    $('#contactForm').addEventListener('submit',e=>{e.preventDefault(); const nombre=$('#nombre').value.trim(); const correo=$('#correo').value.trim(); const mensaje=$('#mensaje').value.trim(); window.location.href=`mailto:viago.itb@gmail.com?subject=Contacto desde ViaGo - ${encodeURIComponent(nombre)}&body=${encodeURIComponent(mensaje+'\n\nCorreo: '+correo)}`; toast('Abriendo tu aplicación de correo…'); closeModal();});
+    const routes={rapida:[['Ruta recomendada','Metrovía + caminata','18 min','5,2 km'],['Alternativa 2','Bus urbano directo','24 min','6,1 km'],['Alternativa 3','Dos buses','31 min','7,4 km']],segura:[['Ruta recomendada','Vías principales + puntos concurridos','22 min','5,8 km'],['Alternativa 2','Metrovía + caminata iluminada','25 min','6,0 km'],['Alternativa 3','Bus urbano directo','28 min','6,3 km']],economica:[['Ruta recomendada','Bus urbano directo','27 min','6,0 km'],['Alternativa 2','Metrovía + caminata','23 min','5,4 km'],['Alternativa 3','Dos buses','32 min','7,1 km']]};
+    $('#buscarRuta').addEventListener('click',()=>{ const origen=$('#origen').value.trim(), destino=$('#destino').value.trim(); if(!origen||!destino){toast('Completa el origen y el destino.');return;} const key=$('#prioridad').value; const list=routes[key]; const box=$('#routeResults'); box.innerHTML=list.map((r,i)=>`<div class="route-option ${i===0?'best':''}"><div><strong>${r[0]}</strong><small>${r[1]}</small></div><div style="text-align:right"><strong>${r[2]}</strong><small>${r[3]}</small></div></div>`).join(''); box.classList.add('show'); $('#mTiempo').textContent=list[0][2]; $('#mDistancia').textContent=list[0][3]; $('#mTransbordos').textContent=key==='economica'?'0':'1'; $('#mTrafico').textContent=key==='rapida'?'Moderado':key==='segura'?'Bajo':'Variable'; toast('Ruta calculada con datos demostrativos.'); });
+    $('#usarUbicacion').addEventListener('click',()=>{ if(!navigator.geolocation){toast('Tu navegador no permite geolocalización.');return;} toast('Solicitando ubicación…'); navigator.geolocation.getCurrentPosition(()=>{$('#origen').value='Mi ubicación actual';toast('Ubicación añadida.')},()=>toast('No se pudo acceder a tu ubicación.')); });
+    $('#shareTrip').addEventListener('click',async()=>{ const text='Sigue mi recorrido de ViaGo: https://viago.app/viaje/demo'; try{ if(navigator.share) await navigator.share({title:'Mi recorrido ViaGo',text}); else {await navigator.clipboard.writeText(text);toast('Enlace copiado al portapapeles.');} }catch(e){} });
+  </script>
+
+</body>
+</html>
